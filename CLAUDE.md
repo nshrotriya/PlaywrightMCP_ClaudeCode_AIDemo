@@ -22,7 +22,9 @@ On Windows, pass file filters with forward slashes: the path argument is a regex
 
 ## Browser: Microsoft Edge, not bundled Chromium
 
-The only project is `msedge` (`channel: 'msedge'` in `playwright.config.ts`). Windows Smart App Control on the dev machine blocks Playwright's downloaded Chromium (`spawn UNKNOWN` / "An Application Control policy has blocked this file"), so tests run on the installed, signed Edge. Don't switch back to the bundled Chromium. Note: `.github/workflows/copilot-setup-steps.yml` runs on Ubuntu with `npx playwright install --with-deps`, which does not install Edge, and its `npx run build` step is a generated placeholder.
+The only project is `msedge` (`channel: 'msedge'` in `playwright.config.ts`). Windows Smart App Control on the dev machine blocks Playwright's downloaded Chromium (`spawn UNKNOWN` / "An Application Control policy has blocked this file"), so tests run on the installed, signed Edge. Don't switch back to the bundled Chromium. 
+
+CI: `.github/workflows/playwright.yml` runs the type check and the suite on Ubuntu on every push and PR to `main`, after `npx playwright install --with-deps --force msedge` (`--force` because the runner image may already have Edge). It uploads `playwright-report/`, and on failure `test-results/`, as artifacts. Optional `APP_USERNAME`/`APP_PASSWORD` repo secrets; without them, tests use the on-page hint. `copilot-setup-steps.yml` only prepares the environment for GitHub's Copilot coding agent; its job must stay named `copilot-setup-steps`.
 
 ## Architecture
 

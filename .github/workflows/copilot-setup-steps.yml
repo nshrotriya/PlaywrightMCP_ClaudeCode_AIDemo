@@ -26,9 +26,7 @@ jobs:
     - name: Install dependencies
       run: npm ci
 
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
-
-    # Customize this step as needed
-    - name: Build application
-      run: npx run build
+    # The suite runs on Microsoft Edge (channel: 'msedge'); there is no app to build.
+    # --force reinstalls Edge if the runner image already ships it, instead of failing.
+    - name: Install Microsoft Edge
+      run: npx playwright install --with-deps --force msedge
