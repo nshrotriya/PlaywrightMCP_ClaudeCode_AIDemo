@@ -1,0 +1,32 @@
+{
+  "paths": {
+    "login": "/loginpagePractise/",
+    "shop": "/angularpractice/shop"
+  },
+  "titles": {
+    "login": "LoginPage Practise",
+    "shop": "ProtoCommerce"
+  },
+  "messages": {
+    "emptyCredentials": "Empty username/password.",
+    "incorrectCredentials": "Incorrect username/password.",
+    "userRoleModal": "You will be limited to only fewer functionalities of the app. Proceed?"
+  },
+  "invalidCredentials": {
+    "username": "invalidUser",
+    "password": "invalidPass"
+  },
+  "wrongPassword": "wrongPassword123",
+  "roles": {
+    "options": ["Student", "Teacher", "Consultant"],
+    "default": { "label": "Student", "value": "stud" },
+    "teacher": { "label": "Teacher", "value": "teach" }
+  },
+  "shop": {
+    "productCount": 4,
+    "emptyCartText": "Checkout ( 0 )"
+  },
+  "timeouts": {
+    "alertAutoHideMs": 10000
+  }
+}
